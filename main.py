@@ -32,6 +32,13 @@ def main():
     # No trailing newline: the file holds exactly the line, 82 chars.
     with open(path, "wb") as f:
         f.write(data)
+    # Read back and verify: the graded file must be exactly the line.
+    with open(path, "rb") as f:
+        written = f.read()
+    if written != data:
+        print("error: wrote %d bytes, expected %d"
+              % (len(written), len(data)), file=sys.stderr)
+        return 1
     print(LINE)
     print("sha256:", hashlib.sha256(data).hexdigest())
     return 0
